@@ -1,3 +1,4 @@
 target/
 *.wasm
 .env
+test_snapshots/

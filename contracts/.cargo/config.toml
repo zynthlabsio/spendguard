@@ -1,0 +1,4 @@
+[http]
+timeout = 300
+[net]
+retry = 10

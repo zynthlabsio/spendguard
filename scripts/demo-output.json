@@ -1,0 +1,258 @@
+{
+  "steps": [
+    {
+      "step": "health",
+      "status": "healthy",
+      "latest_ledger": 6249339
+    },
+    {
+      "step": "wasm",
+      "sha256": "c53baef92384fb822afb3a33055678e3a9cdc8657e87b9039ed25bf8226ce25c",
+      "size": 8690
+    },
+    {
+      "step": "upload_wasm",
+      "status": "SUCCESS",
+      "hash": "d929228ae4d4d62d351781ce418e35cda5eac13f27a3e082f31c7f094eebb25a",
+      "wasm_sha256": "c53baef92384fb822afb3a33055678e3a9cdc8657e87b9039ed25bf8226ce25c"
+    },
+    {
+      "step": "create_contract",
+      "status": "SUCCESS",
+      "hash": "668cea76fec984ffdb1eb1e9f53ab8624da91b4ebaf4df7d25e248bcdd0246fa"
+    },
+    {
+      "step": "contract_id",
+      "contract_id": "CADYVDLPEMPO3DOOFZG2ZBQNUQWBCIKBTM3FWB63ERNBYO4HYECMCJIY"
+    },
+    {
+      "step": "fund_contract_200_xlm",
+      "status": "SUCCESS",
+      "hash": "7817149fc8bdfc2a247216b70611042d82d4ef40fd161a4424d80732078dceb1",
+      "result_xdr": "AAAAAAAEXA0AAAAAAAAAAQAAAAAAAAAYAAAAAJpNsbi9elT+ifUKBnSuNabquoAf3V9rI045kcCJYH0UAAAAAA=="
+    },
+    {
+      "step": "set_agent",
+      "status": "SUCCESS",
+      "hash": "c39ef5692692e8a396bd8c927d187464f39df1a29b91fa770b6907dd0ee1d3a0",
+      "result_xdr": "AAAAAAAApPgAAAAAAAAAAQAAAAAAAAAYAAAAANmqLBdMVwz2I+NohVyYpMfh1vVz4+whMMLoPdDBfDKRAAAAAA=="
+    },
+    {
+      "step": "set_policy_daily100_pertx40",
+      "status": "SUCCESS",
+      "hash": "6f94526aab0496007d1a2b75431f5b22ab028b738db9bf9291090381d0ba1ddb",
+      "result_xdr": "AAAAAAAAFOgAAAAAAAAAAQAAAAAAAAAYAAAAAIWj1FEPuzIpNRqgmyFmRJh+A+NXxfj2UFYsgtLbCgj8AAAAAA=="
+    },
+    {
+      "step": "add_merchant_api_cap50",
+      "status": "SUCCESS",
+      "hash": "79ec2087f7e723308b9055a9d89e62f8efb852407ae8eb414f242aebe9763f52",
+      "result_xdr": "AAAAAAABUzMAAAAAAAAAAQAAAAAAAAAYAAAAAIBUZUoAK4zUbKui/vbL0apT77IYy4B1QfWmXNXS+D1IAAAAAA=="
+    },
+    {
+      "step": "add_merchant_compute_cap60",
+      "status": "SUCCESS",
+      "hash": "08fae6685fc341de722d0751eb3924da2de22bbedd69bf54e40996e0993169cb",
+      "result_xdr": "AAAAAAABV9kAAAAAAAAAAQAAAAAAAAAYAAAAALByEkl/Zt0bBQJtKEJagdhiVY4MYchooYYayRgbk440AAAAAA=="
+    },
+    {
+      "step": "pay_ok_10_xlm",
+      "status": "SUCCESS",
+      "hash": "5db2182021b398eef27823331543b70e69181f179219e042014c29003e5f0525",
+      "result_xdr": "AAAAAAAAMQwAAAAAAAAAAQAAAAAAAAAYAAAAAP7lOGou1/igi5sc+Tzf4IaH7dKJNqh44EPfEvOZca2qAAAAAA=="
+    },
+    {
+      "step": "pay_reject_unregistered_merchant",
+      "status": "REJECTED",
+      "error": "HostError: Error(Contract, #2)"
+    },
+    {
+      "step": "pay_ok_40_xlm_compute",
+      "status": "SUCCESS",
+      "hash": "3f9d03f1a8bd79111d48159ccf137aca780ccc7387b3a6c160cfac4b6e6f8144",
+      "result_xdr": "AAAAAAAAMNUAAAAAAAAAAQAAAAAAAAAYAAAAAML1ei/7NoZEzm81HUis2RkvtE7MuFBSEbMrUXmxZcmyAAAAAA=="
+    },
+    {
+      "step": "pay_ok_20_xlm_compute",
+      "status": "SUCCESS",
+      "hash": "f25d27d752134fcb57c0322fc62a75ab75b3d96ba97fc9fb459ac6029d2b8d35",
+      "result_xdr": "AAAAAAAAMQ4AAAAAAAAAAQAAAAAAAAAYAAAAAPuImmO5TZMlDgNsQxGafDuo4m37kuFRgMg8ZGFcpWv+AAAAAA=="
+    },
+    {
+      "step": "pay_ok_30_xlm_api_at_budget_limit",
+      "status": "SUCCESS",
+      "hash": "1281c3c8096dae48fac75454c085b7a0e9cb72e0d16b8151b2f708bb8f0ab50b",
+      "result_xdr": "AAAAAAAAMPEAAAAAAAAAAQAAAAAAAAAYAAAAAI21dWN17n3rt7dagz4HOAesR6iqpeyyvTnCkJVm/dr8AAAAAA=="
+    },
+    {
+      "step": "pay_reject_daily_budget_exceeded",
+      "status": "REJECTED",
+      "error": "HostError: Error(Contract, #4)"
+    },
+    {
+      "step": "set_policy_daily50_pertx10",
+      "status": "SUCCESS",
+      "hash": "cbf6a6ae8b393db322396e8823817f7d1b40e458ce540a2cec8fe81f3940c5bf",
+      "result_xdr": "AAAAAAAAFOgAAAAAAAAAAQAAAAAAAAAYAAAAADG5KlB4lggVJl163xyfsNhEMfQT1nrIBKfw3BZZbbUGAAAAAA=="
+    },
+    {
+      "step": "remove_merchant_api",
+      "status": "SUCCESS",
+      "hash": "1873dff2e7a4825df98a2626075604347ecb3ebcec61a273772ee6613dffe4bf",
+      "result_xdr": "AAAAAAAAD2gAAAAAAAAAAQAAAAAAAAAYAAAAAAM6qDY2GnYey/YPpcoht2zYVaKKH+b1RooojjNkMDhcAAAAAA=="
+    },
+    {
+      "step": "pay_reject_merchant_removed",
+      "status": "REJECTED",
+      "error": "HostError: Error(Contract, #2)"
+    },
+    {
+      "step": "view_policy",
+      "result": {
+        "map": [
+          {
+            "key": {
+              "symbol": "agent"
+            },
+            "val": {
+              "address": "GBGEPY7FNW5GLWOTGAYY5MOMAC6CWAODY7YRDKSXODV3MB2MOQGFQHYQ"
+            }
+          },
+          {
+            "key": {
+              "symbol": "daily_budget"
+            },
+            "val": {
+              "i128": "500000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "day_start"
+            },
+            "val": {
+              "u64": "1797270358"
+            }
+          },
+          {
+            "key": {
+              "symbol": "owner"
+            },
+            "val": {
+              "address": "GCCJF7V4H645IVOYTWT3GV3DQEQEREC3PLEZCDOYC44ACLLSHPRR76XB"
+            }
+          },
+          {
+            "key": {
+              "symbol": "paused"
+            },
+            "val": {
+              "bool": false
+            }
+          },
+          {
+            "key": {
+              "symbol": "per_tx_cap"
+            },
+            "val": {
+              "i128": "100000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "spent_today"
+            },
+            "val": {
+              "i128": "1000000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "token"
+            },
+            "val": {
+              "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "view_spent_today",
+      "result": {
+        "i128": "1000000000"
+      }
+    },
+    {
+      "step": "view_remaining",
+      "result": {
+        "map": [
+          {
+            "key": {
+              "symbol": "daily_budget"
+            },
+            "val": {
+              "i128": "500000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "daily_remaining"
+            },
+            "val": {
+              "i128": "-500000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "spent_today"
+            },
+            "val": {
+              "i128": "1000000000"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": "view_merchant_compute",
+      "result": {
+        "map": [
+          {
+            "key": {
+              "symbol": "cap_per_day"
+            },
+            "val": {
+              "i128": "600000000"
+            }
+          },
+          {
+            "key": {
+              "symbol": "category"
+            },
+            "val": {
+              "symbol": "compute"
+            }
+          },
+          {
+            "key": {
+              "symbol": "day_start"
+            },
+            "val": {
+              "u64": "1797270383"
+            }
+          },
+          {
+            "key": {
+              "symbol": "spent_today"
+            },
+            "val": {
+              "i128": "600000000"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "contract_id": "CADYVDLPEMPO3DOOFZG2ZBQNUQWBCIKBTM3FWB63ERNBYO4HYECMCJIY"
+}
