@@ -117,3 +117,9 @@
   zynthlabsio bukan organisasi; pembuatan repo harus lewat `gh` CLI.
   Percobaan MCP pertama juga sempat error "expired transient grants"
   (transien, terkait egress).
+
+## 15 Des 2026 ~09:00 WIB — deploy dashboard ke GitHub Pages (subagent)
+- Masalah: GitHub Pages hanya serve dari root atau /docs, dashboard ada di subfolder dashboard/. Solusi: copy isi dashboard/ (index.html, style.css, app.js) ke docs/, commit ac6dd10 "Dashboard: publish static audit dashboard to docs/ for GitHub Pages", push ke master (berhasil — egress sempat mati pagi ini, curl example.com 000, tapi push + gh api jalan di percobaan pertama).
+- Pages diaktifkan via `gh api repos/zynthlabsio/spendguard/pages -X POST -f 'source[branch]=master' -f 'source[path]=/docs'` — status awal null, GET ulang langsung "built", build_type legacy, public, https_enforced.
+- **URL live: https://zynthlabsio.github.io/spendguard/** — terverifikasi curl: HTTP 200, 5717 byte (sama dengan index.html), judul "SpendGuard — Audit Dashboard (Stellar testnet)", contract ID CADYVDLPEMPO3DOOFZG2ZBQNUQWBCIKBTM3FWB63ERNBYO4HYECMCJIY ada di halaman.
+- Catatan: docs/ adalah salinan dashboard/ — bila dashboard diubah, copy ulang ke docs/ + commit + push. Tidak ada perubahan kontrak, tidak ada redeploy.
