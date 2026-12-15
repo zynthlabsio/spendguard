@@ -104,4 +104,16 @@
   `python3 -m http.server` menyajikan ketiganya 200. Live Horizon tidak
   sempat di-snapshot dari VM (egress mati selama 6x percobaan curl).
 
-### GitHub push — PENDING (egress)
+### GitHub push — BERHASIL 15 Des 2026 ~08:54 WIB
+- Repo publik: https://github.com/zynthlabsio/spendguard (branch `master`,
+  3 commit, diverifikasi live via API).
+- Catatan: `gh auth status` menampilkan akun `maungzy86`, tetapi itu
+  tampilan usang — `gh api user --jq .login` mengembalikan `zynthlabsio`
+  (token memang milik zynthlabsio; akun `maungzy86` tidak ada di GitHub
+  menurut `search_users`). `gh repo create spendguard --public --source .
+  --remote origin --push` berhasil saat egress sempat hidup.
+- Jalan buntu yang dilewati: GitHub MCP `create_repository` dengan
+  `organization=zynthlabsio` gagal 404 (`POST /orgs/zynthlabsio/repos`) —
+  zynthlabsio bukan organisasi; pembuatan repo harus lewat `gh` CLI.
+  Percobaan MCP pertama juga sempat error "expired transient grants"
+  (transien, terkait egress).
