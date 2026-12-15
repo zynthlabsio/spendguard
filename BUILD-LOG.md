@@ -71,3 +71,37 @@
 - Kunci HANYA testnet (friendbot). Tidak ada seed/private key di repo,
   README, atau log (dicek grep sebelum commit). Identitas CLI tinggal di
   `~/.config/stellar/identity/`, di luar repo.
+
+## 15 Des 2026 (~08:10–08:20 WIB) — polish kontrak + dashboard
+
+### Polish kontrak
+- `remaining()` di-clamp ke 0 (`(daily_budget - spent).max(0)`): owner yang
+  menurunkan budget di bawah `spent_today` tidak lagi menghasilkan
+  remaining negatif (demo 14 Des: −50 XLM). Satu-satunya perubahan perilaku
+  kontrak; tidak ada redeploy (kontrak testnet tetap v1).
+- `contracts/.cargo/config.toml` dikeluarkan dari git tracking
+  (`git rm --cached`; file tetap di disk, masuk `.gitignore`) — itu
+  workaround proxy VM, bukan bagian produk.
+- `contracts/spend-guard/test_snapshots/` ditambahkan ke `.gitignore`
+  (eksplisit; pola `test_snapshots/` sudah ada di root).
+- Test ulang: `cargo test -p spend-guard --offline` (dengan
+  `CARGO_HOME=$HOME/workspace/tools/cargo`, rustc 1.100.1) → **15 passed,
+  0 failed**. Catatan: `--offline` tanpa CARGO_HOME itu gagal (registry
+  cache kosong di `~/.cargo`); jangan override `RUSTUP_HOME` (jatuh ke
+  rustc sistem 1.85.1 yang ditolak soroban-sdk 29).
+
+### Dashboard (`dashboard/`, statis — tanpa build step, tanpa npm)
+- `index.html` + `style.css` + `app.js` (vanilla JS). Menampilkan: policy
+  aktif (daily budget, per-tx cap, spent, remaining ter-clamp + progress
+  bar), merchant allowlist (api removed / compute active 60/60), riwayat
+  7 pembayaran demo (4 sukses + 3 ditolak simulasi `#2`/`#4`), status
+  kontrak (contract ID, WASM sha256, create tx, link stellar.expert).
+- Live mode: `fetch` ke Horizon testnet (`/accounts/{id}` untuk balance,
+  `/accounts/{id}/transactions` untuk daftar tx, diperkaya label dari
+  seed demo). Bila Horizon tak terjangkau, badge DEMO DATA + data seed
+  dari demo 14 Des (tertanam di `app.js`, jadi tetap jalan via `file://`).
+- Diverifikasi lokal: `node --check app.js` OK, HTML parse OK,
+  `python3 -m http.server` menyajikan ketiganya 200. Live Horizon tidak
+  sempat di-snapshot dari VM (egress mati selama 6x percobaan curl).
+
+### GitHub push — PENDING (egress)

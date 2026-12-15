@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpendGuard — Audit Dashboard (Stellar testnet)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>SpendGuard <span class="tag">audit dashboard</span></h1>
+    <p class="sub">Agent wallet with real limits — Soroban contract on Stellar testnet.
+      Owner sets a daily budget, a per-transaction cap and a merchant allowlist;
+      the agent key can only pay inside policy. Every payment is an on-chain event.</p>
+  </div>
+  <div class="source-box">
+    <div id="sourceBadge" class="badge demo">DEMO DATA</div>
+    <p id="sourceNote" class="source-note">Live Horizon feed unreachable — showing the
+      verified 14 Dec 2026 demo run. Press Refresh when online.</p>
+    <button id="refreshBtn" type="button">Refresh live data</button>
+    <p id="liveMeta" class="live-meta"></p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="contractCard">
+    <h2>Contract</h2>
+    <dl class="kv">
+      <dt>Contract ID</dt>
+      <dd><code id="contractId">CADYVDLPEMPO3DOOFZG2ZBQNUQWBCIKBTM3FWB63ERNBYO4HYECMCJIY</code></dd>
+      <dt>Network</dt><dd>Stellar testnet</dd>
+      <dt>Token</dt><dd>Native XLM (Stellar Asset Contract
+        <code>CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC</code>)</dd>
+      <dt>WASM</dt><dd>8,690 bytes · sha256 <code>c53baef92384fb822afb3a33055678e3a9cdc8657e87b9039ed25bf8226ce25c</code></dd>
+      <dt>Create tx</dt><dd><a id="createTxLink" href="#" target="_blank" rel="noopener">668cea76…246fa</a> · ledger 6249341</dd>
+      <dt>Balance (live)</dt><dd id="contractBalance">—</dd>
+      <dt>Explorer</dt><dd><a id="explorerLink" href="#" target="_blank" rel="noopener">stellar.expert ↗</a></dd>
+    </dl>
+  </section>
+
+  <section class="card" id="policyCard">
+    <h2>Active policy <span class="hint" id="policyHint">final demo policy (after the 14 Dec run)</span></h2>
+    <div class="stats">
+      <div class="stat"><span class="label">Daily budget</span><span class="value" id="dailyBudget">50 XLM</span></div>
+      <div class="stat"><span class="label">Per-tx cap</span><span class="value" id="perTxCap">10 XLM</span></div>
+      <div class="stat"><span class="label">Spent today</span><span class="value" id="spentToday">100 XLM</span></div>
+      <div class="stat"><span class="label">Remaining</span><span class="value" id="remaining">0 XLM</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="Spent today versus daily budget">
+      <div id="spentBar" class="bar-fill over" style="width:100%"></div>
+    </div>
+    <p id="budgetNote" class="note">Spent 100 XLM against a 50 XLM budget: the budget was
+      lowered from 100 XLM to 50 XLM after the day's spending. The dashboard clamps
+      remaining at 0 — the deployed contract (v1) reported −50 XLM here; the fix is
+      in the source (<code>remaining()</code> clamps to 0) and the contract has not
+      been redeployed.</p>
+    <dl class="kv">
+      <dt>Owner</dt><dd><code>GCCJF7V4H645IVOYTWT3GV3DQEQEREC3PLEZCDOYC44ACLLSHPRR76XB</code></dd>
+      <dt>Agent</dt><dd><code>GBGEPY7FNW5GLWOTGAYY5MOMAC6CWAODY7YRDKSXODV3MB2MOQGFQHYQ</code></dd>
+      <dt>Paused</dt><dd id="paused">No</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Merchants (allowlist)</h2>
+    <table>
+      <thead><tr><th>Merchant</th><th>Category</th><th>Cap / day</th><th>Spent</th><th>Status</th></tr></thead>
+      <tbody id="merchantRows"></tbody>
+    </table>
+    <p class="note">“api” was removed by the owner at the end of the demo run; a later
+      payment to it was rejected with <code>Error(Contract, #2)</code> MerchantNotAllowed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Payment history — demo run, 14 Dec 2026</h2>
+    <table>
+      <thead><tr><th>#</th><th>Merchant</th><th>Amount</th><th>Result</th><th>Tx hash</th></tr></thead>
+      <tbody id="payRows"></tbody>
+    </table>
+    <p class="note">Rejected payments never reach the chain: Soroban simulation returns the
+      typed contract error (<code>#2</code> MerchantNotAllowed, <code>#4</code>
+      DailyBudgetExceeded) before any transaction is submitted, so no funds move.</p>
+  </section>
+
+  <section class="card">
+    <h2>On-chain transactions (live, Horizon testnet)</h2>
+    <p id="liveTxNote" class="note">Live data unavailable — check your connection and press
+      “Refresh live data”. The demo payments above are the verified record meanwhile.</p>
+    <table id="liveTxTable" hidden>
+      <thead><tr><th>Ledger</th><th>Time (UTC)</th><th>Tx hash</th><th>Known call</th></tr></thead>
+      <tbody id="liveTxRows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Verify it yourself</h2>
+    <ol class="verify">
+      <li>Open the contract on <a id="verifyExplorer" href="#" target="_blank" rel="noopener">stellar.expert ↗</a>.</li>
+      <li>Run the unit tests: <code>cd contracts &amp;&amp; cargo test -p spend-guard</code> — 15 passed.</li>
+      <li>Re-run the demo: <code>python3 scripts/deploy_demo.py</code> (needs testnet identities in <code>~/.config/stellar/identity/</code>).</li>
+      <li>Full source + test plan: <a href="https://github.com/zynthlabsio/spendguard" target="_blank" rel="noopener">github.com/zynthlabsio/spendguard ↗</a>.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>SpendGuard — Stellar Hacks: Full Orbit (DoraHacks). Static page, no build step,
+    no tracking. Run locally: <code>python3 -m http.server</code> in this folder,
+    or open <code>index.html</code> directly.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

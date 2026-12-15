@@ -105,6 +105,20 @@ script; it reads the testnet-only identities from
 
 - [x] Contract + 15 unit tests (all green, 14 Dec 2026)
 - [x] Deployed on Stellar testnet with full demo proof (14 Dec 2026)
-- [ ] Dashboard (reads policy + `pay` events) + live link — 17–20 Dec
+- [x] Dashboard (reads policy + `pay` events) — `dashboard/` (static, no build
+  step; live Horizon feed with demo-data fallback), 15 Dec 2026
 - [ ] Polish, README video demo — 21–27 Dec
 - [ ] BUIDL submit (internal target 28 Dec, deadline 30 Dec 03:00 WIB)
+
+### 4. Dashboard (audit view)
+
+```sh
+cd dashboard && python3 -m http.server   # or open index.html directly
+```
+
+Static page (`index.html` + `app.js` + `style.css`, vanilla JS, no build
+step). Shows the active policy (daily budget, per-tx cap, spent, remaining),
+the merchant allowlist, the demo payment history with tx hashes, and the
+live on-chain transaction list pulled from Horizon testnet when online;
+when offline it falls back to the verified 14 Dec 2026 demo run, clearly
+labelled DEMO DATA.

@@ -2,3 +2,6 @@ target/
 *.wasm
 .env
 test_snapshots/
+contracts/spend-guard/test_snapshots/
+# Local VM egress-proxy workaround, not part of the product.
+contracts/.cargo/config.toml

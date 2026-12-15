@@ -316,7 +316,9 @@ impl SpendGuard {
             .unwrap_or(0);
         let spent = effective_spent_today(&env);
         RemainingView {
-            daily_remaining: daily_budget - spent,
+            // Clamp at 0: the owner may lower the budget below what was
+            // already spent today; a negative "remaining" is meaningless.
+            daily_remaining: (daily_budget - spent).max(0),
             spent_today: spent,
             daily_budget,
         }
